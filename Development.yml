@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-calculator
+  labels:
+    app: calculator
+  spec:
+    replicas: 3
+    strategy: 
+      type: RollingUpdate
+    selector:
+      matchLabels:
+        app: calculator
+    template:
+      metadata:
+        labels:
+          app: calculator
+      spec:
+        containers:
+          -name: calculator-local
+          image: praveenraj05m/project01
+          ports:
+            -containerPort: 5000
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-calculator
+  labels:
+    app: calculator
+  spec:
+    type: NodePort
+    selector:
+    app: calculator
+  ports:
+    -protocol: TCP
+    port: 80
+    targetPort: 5000
+    nodePort: 30050
